@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Final</title>
+
+<style>
+body {
+  background: black;
+  color: #FFCC00;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.highlight {
+  background: #FFCC00;
+  color: black;
+  padding: 8px 16px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<div>
+  <div class="highlight">Confirmed! Good Luck</div>
+  <p id="message"></p>
+</div>
+
+<script>
+const gifts = JSON.parse(localStorage.getItem("gifts")) || [];
+
+let text = "Cutie gf of yours will wait for your gifts";
+
+if (gifts.length > 0) {
+  text += ": " + gifts.join(", ");
+}
+
+text += " then!";
+
+document.getElementById("message").innerText = text;
+</script>
+
+</body>
+</html>

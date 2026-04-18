@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Angry Girlfriend</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  color: #FFCC00;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container { text-align: center; }
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 14px 24px;
+  border: 2px solid #FFCC00;
+  background: transparent;
+  color: #FFCC00;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #FFCC00;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>
+    Q. You made your cutie girlfriend mad,<br>
+    what are you gonna do?
+  </h1>
+
+  <div class="buttons">
+    <button id="sorryBtn" class="btn">Say Sorry</button>
+
+    <!-- IMPORTANT: use LINK not JS -->
+    <a href="gift.html" class="btn">Give her Gift</a>
+  </div>
+</div>
+
+<script>
+let activated = false;
+const btn = document.getElementById("sorryBtn");
+
+function move() {
+  if (!activated) {
+    activated = true;
+    btn.style.position = "fixed";
+  }
+
+  const maxX = window.innerWidth - btn.offsetWidth;
+  const maxY = window.innerHeight - btn.offsetHeight;
+
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+}
+
+btn.addEventListener("mouseenter", move);
+</script>
+
+</body>
+</html>
